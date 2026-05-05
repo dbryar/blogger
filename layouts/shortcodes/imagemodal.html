@@ -1,0 +1,48 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "Image" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $align := .Get "align" | default "left" -}}
+{{- $id := printf "img-modal-%s" (substr (md5 $src) 0 8) -}}
+{{- $ext := substr $src -4 | lower -}}
+{{- $isVideo := eq $ext ".mp4" -}}
+
+<div class="image-modal-container image-align-{{ $align }}">
+  {{- if $isVideo -}}
+    <video
+      src="{{ $src | relURL }}"
+      class="image-modal-trigger"
+      data-modal-target="{{ $id }}"
+      controls
+      muted
+      loop
+      preload="metadata"
+    ></video>
+  {{- else -}}
+    <img
+      src="{{ $src | relURL }}"
+      alt="{{ $alt }}"
+      class="image-modal-trigger"
+      data-modal-target="{{ $id }}"
+      loading="lazy"
+    />
+  {{- end -}}
+  {{- if $caption -}}
+    <p class="image-caption">{{ $caption }}</p>
+  {{- end -}}
+</div>
+
+<div id="{{ $id }}" class="image-modal" style="display: none;">
+  <div class="image-modal-overlay">
+    <div class="image-modal-content">
+      <button class="image-modal-close" aria-label="Close modal">❌</button>
+      {{- if $isVideo -}}
+        <video src="{{ $src | relURL }}" class="image-modal-image" controls muted loop></video>
+      {{- else -}}
+        <img src="{{ $src | relURL }}" alt="{{ $alt }}" class="image-modal-image" />
+      {{- end -}}
+      {{- if $caption -}}
+        <p class="image-modal-caption">{{ $caption }}</p>
+      {{- end -}}
+    </div>
+  </div>
+</div>

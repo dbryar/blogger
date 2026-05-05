@@ -1,0 +1,9 @@
+{{ $resume := .resume }}
+{{ if $resume.languages }}
+<div class="sidebar-section">
+  <h3>Languages</h3>
+  {{ range $resume.languages }}
+  <p>{{ .language }} - {{ .fluency }}</p>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,31 @@
+<article class="portfolio-item" onclick="location.href='{{ .RelPermalink }}'">
+  <div class="portfolio-image">
+    {{ if .Params.image }}
+    <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" />
+    {{ else }}
+    <div class="portfolio-placeholder">
+      <i class="fa fa-code"></i>
+    </div>
+    {{ end }}
+  </div>
+  <div class="portfolio-content">
+    <h2 class="portfolio-title">
+      <a href="{{ .Params.externalLink | default .RelPermalink }}">{{ .Title }}</a>
+    </h2>
+    {{ if .Params.technology }}
+    <h6 class="portfolio-tech">{{ range split .Params.technology ", " }}<span class="portfolio-tag">{{ . }}</span>{{ end }}</h6>
+    {{ end }} {{ if .Params.summary }}
+    <p class="portfolio-summary">{{ .Params.summary }}</p>
+    {{ else }}
+    <p class="portfolio-summary">{{ .Summary }}</p>
+    {{ end }}
+    <div class="portfolio-links">
+      {{ if .Params.github }}
+      <a href="{{ .Params.github }}" target="_blank" class="portfolio-link" onclick="event.stopPropagation();"> <i class="fa fa-github"></i> Source </a>
+      {{ end }} {{ if .Params.demo }}
+      <a href="{{ .Params.demo }}" target="_blank" class="portfolio-link" onclick="event.stopPropagation();"> <i class="fa fa-external-link"></i> Website </a>
+      {{ end }}
+      <a href="{{ .RelPermalink }}" class="portfolio-link" onclick="event.stopPropagation();"> <i class="fa fa-info-circle"></i> Details </a>
+    </div>
+  </div>
+</article>

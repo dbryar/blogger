@@ -1,0 +1,9 @@
+/* Make the dark mode toggle button circular */
+.float-container a {
+  border-radius: 50%;
+}
+
+/* Adjust the size since tags have no direct specification in the theme */
+.tag {
+  font-size: 1.2rem;
+}

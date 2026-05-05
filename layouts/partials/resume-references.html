@@ -1,0 +1,22 @@
+{{ $resume := .resume }}
+{{ if $resume.references }}
+<section class="section">
+  <h2>References</h2>
+  <table style="width: 100%; border-collapse: collapse; border: none;">
+    {{ range $resume.references }}
+    {{ $parts := split .reference "|" }}
+    <tr style="border: none;">
+      <td style="width: 25%; padding: 0.5rem 1rem 0.5rem 0; border: none; vertical-align: top; text-align: left;">
+        <strong>{{ .name }}</strong>
+      </td>
+      <td style="width: 20%; padding: 0.5rem 1rem 0.5rem 0; border: none; vertical-align: top; text-align: left;" class="text-base">
+        {{ index $parts 0 }}
+      </td>
+      <td style="width: 45%; padding: 0.5rem 0; border: none; vertical-align: top; text-align: left;" class="text-base">
+        {{ if gt (len $parts) 1 }}{{ index $parts 1 }}{{ end }}
+      </td>
+    </tr>
+    {{ end }}
+  </table>
+</section>
+{{ end }}

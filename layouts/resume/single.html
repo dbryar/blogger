@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{ $dataFile := .Params.dataFile | default "public" }}
+  {{ $resume := index .Site.Data $dataFile }}
+
+  {{ with $resume.basics }}
+  <title>{{ .name }} - {{ .label }}</title>
+  <meta name="description" content="{{ .summary | truncate 160 }}">
+  <meta name="author" content="{{ .name }}">
+  {{ end }}
+
+  <link rel="stylesheet" href="{{ "/assets/css/resume.css" | relURL }}">
+
+</head>
+<body>
+  <div class="wrapper">
+    <div class="sidebar">
+      {{ partial "resume-profile.html" (dict "resume" $resume "Site" .Site) }}
+      {{ partial "resume-contact.html" (dict "resume" $resume "Site" .Site) }}
+      {{ partial "resume-skills.html" (dict "resume" $resume) }}
+      {{ partial "resume-languages.html" (dict "resume" $resume) }}
+    </div>
+
+    <div class="main-wrapper">
+      {{ partial "resume-summary.html" (dict "resume" $resume) }}
+      {{ partial "resume-skills-print.html" (dict "resume" $resume) }}
+      {{ partial "resume-experience.html" (dict "resume" $resume) }}
+      {{ partial "resume-projects.html" (dict "resume" $resume) }}
+      {{ partial "resume-education.html" (dict "resume" $resume) }}
+      {{ partial "resume-awards.html" (dict "resume" $resume) }}
+      {{ partial "resume-volunteer.html" (dict "resume" $resume) }}
+      {{ partial "resume-references.html" (dict "resume" $resume) }}
+    </div>
+  </div>
+</body>
+</html>

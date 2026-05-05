@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /comments/{commentId} {
+      // Anyone can read comments
+      allow read: if true;
+      
+      // Authenticated users can create comments
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.authorId
+        && request.resource.data.content.size() <= 1000
+        && request.resource.data.content.size() > 0
+        && request.resource.data.postPath is string
+        && request.resource.data.deleted == false;
+      
+      // Users can update their own comments (within 1 hour) or system can update reports/deleted
+      allow update: if request.auth != null
+        && (
+          // Author can edit their own comment within 1 hour
+          (request.auth.uid == resource.data.authorId
+           && request.resource.data.content.size() <= 1000
+           && request.resource.data.content.size() > 0
+           && request.time < resource.data.timestamp + duration.value(1, 'h'))
+          // Any authenticated user can increment reports (handled via transaction)
+          || (request.resource.data.reports == resource.data.reports + 1
+              && request.resource.data.content == resource.data.content)
+        );
+    }
+    
+    match /reports/{reportId} {
+      // Authenticated users can create reports
+      // Report ID must be in format: commentId_userId to prevent duplicates
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.reporterId
+        && request.resource.data.commentId is string
+        && reportId == request.resource.data.commentId + '_' + request.auth.uid;
+      
+      // Allow users to check if they've already reported (for UI feedback)
+      allow get: if request.auth != null
+        && reportId == resource.data.commentId + '_' + request.auth.uid;
+      
+      // Reports cannot be listed, updated or deleted
+      allow list, update, delete: if false;
+    }
+  }
+}

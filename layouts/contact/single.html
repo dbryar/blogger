@@ -1,0 +1,58 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+
+{{ define "content" }}
+  <section class="container page">
+    <article>
+      <header>
+        <div class="page-title">
+          <h1 class="title">{{ .Title }}</h1>
+        </div>
+      </header>
+
+      <div class="page-content">
+        {{ .Content }}
+
+        <!-- Firebase-protected contact section -->
+        <div id="contact-auth-section">
+          <!-- Authentication prompt -->
+          <div id="contact-auth-prompt" class="contact-auth-prompt">
+            <h3>Direct Email</h3>
+            <p>Please <button onclick="showLoginModal()" class="inline-login-btn">sign in</button> to access my email address.</p>
+            <p class="auth-note">This verification helps keep spam bots at bay.</p>
+          </div>
+
+          <!-- Protected content (shown when authenticated) -->
+          <div id="contact-protected-content" class="contact-protected-content" style="display: none;">
+            <h3>Direct Email</h3>
+            <p>Thanks for signing in! You can reach me directly at:</p>
+            <div class="email-container">
+              <a id="protected-email-link" href="#" class="protected-email">
+                <span id="protected-email-display">Loading...</span>
+              </a>
+            </div>
+            <p class="contact-note">Click the address above to open your email client.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Firebase and authentication scripts -->
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase configuration and login -->
+  <script src="{{ "/assets/js/firebase.js" | relURL }}"></script>
+  <script src="{{ "/assets/js/login.js" | relURL }}"></script>
+
+  <!-- Contact page specific styles -->
+  <link rel="stylesheet" href="{{ "/assets/css/login.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "/assets/css/contact.css" | relURL }}">
+
+  <!-- Contact page authentication logic -->
+  <script src="{{ "/assets/js/contact.js" | relURL }}"></script>
+
+{{ end }}

@@ -1,0 +1,37 @@
+{{ $resume := .resume }}
+{{ if $resume.work }}
+<section class="section">
+  <h2>Professional Experience</h2>
+  {{ range $resume.work }}
+  <article class="experience-item">
+    <header class="item-header">
+      <h3 class="item-title">{{ .position }}</h3>
+      <div class="item-company">
+        {{ if .url }}
+        <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+        {{ else }}
+        {{ .name }}
+        {{ end }}
+        {{ if .location }} • {{ .location }}{{ end }}
+      </div>
+      <div class="item-dates">
+        {{ if .startDate }}{{ dateFormat "Jan 2006" .startDate }}{{ end }}
+        {{ if .endDate }} - {{ dateFormat "Jan 2006" .endDate }}{{ else }} - Present{{ end }}
+      </div>
+    </header>
+
+    {{ if .summary }}
+    <div class="item-description">{{ .summary }}</div>
+    {{ end }}
+
+    {{ if .highlights }}
+    <ul class="highlights">
+      {{ range .highlights }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}

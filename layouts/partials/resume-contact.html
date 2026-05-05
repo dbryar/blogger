@@ -1,0 +1,21 @@
+{{ $resume := .resume }} {{ $Site := .Site }} {{ with $resume.basics }}
+<div class="contact-print sidebar-section contact-info">
+  <h3>Contact</h3>
+  {{ if .location }}
+  <p>
+    {{ if .location.address }}{{ .location.address }}<br />{{ end }} {{ if .location.city }}{{ .location.city }}{{ end }} {{ if and .location.city .location.region }}, {{ end }} {{
+    if .location.region }}{{ .location.region }}{{ end }} {{ if .location.countryCode }}, {{ .location.countryCode }}{{ end }}
+  </p>
+  {{ end }} {{ if .email }}
+  <p><a href="mailto:{{ .email }}">{{ .email }}</a></p>
+  {{ end }} {{ if .phone }}
+  <p>{{ .phone }}</p>
+  {{ end }} {{ if .profiles }}
+  <div class="social-online" style="margin-top: 1rem">
+    {{ range .profiles }}
+    <a href="{{ .url }}" target="_blank" rel="noopener" class="social-link"> <i class="fab fa-{{ lower .network }}"></i> {{ .network }} </a>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

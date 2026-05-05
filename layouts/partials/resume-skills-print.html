@@ -1,0 +1,20 @@
+{{ $resume := .resume }}
+{{ if $resume.skills }}
+<section class="section skills-main-print" style="display: none;">
+  <h2>Skills</h2>
+  <div class="skills-table">
+    {{ range $resume.skills }}
+    <div class="skill-row">
+      <div class="skill-name">{{ .name }}</div>
+      <div class="skill-keywords">
+        {{ if .keywords }}
+          {{ range .keywords }}
+          <span class="keyword-tag">{{ . }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

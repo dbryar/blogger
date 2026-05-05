@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /tags/
+Disallow: /categories/
+Disallow: /resume/
+
+Sitemap: {{ .Site.BaseURL }}sitemap.xml

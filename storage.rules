@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public files accessible to all
+    match /public/{allPaths=**} {
+      allow read;
+    }
+
+    // Resume files protected by authentication
+    match /resume/{allPaths=**} {
+      allow read: if request.auth != null; // logged-in users only
+    }
+
+    // All other files require authentication
+    match /{allPaths=**} {
+      allow read: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{{ $resume := .resume }}
+{{ if $resume.volunteer }}
+<section class="section">
+  <h2>Volunteer Experience</h2>
+  {{ range $resume.volunteer }}
+  <article class="volunteer-item">
+    <header class="item-header">
+      <h3 class="item-title">{{ .position | default "Volunteer" }}</h3>
+      <div class="item-company">{{ .organization }}</div>
+      {{ if and .startDate .endDate }}
+      <div class="item-dates">{{ dateFormat "Jan 2006" .startDate }} - {{ dateFormat "Jan 2006" .endDate }}</div>
+      {{ else if .startDate }}
+      <div class="item-dates">{{ dateFormat "Jan 2006" .startDate }}</div>
+      {{ end }}
+    </header>
+
+    {{ if .summary }}
+    <div class="item-description">{{ .summary }}</div>
+    {{ end }}
+
+    {{ if .highlights }}
+    <ul class="highlights">
+      {{ range .highlights }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}

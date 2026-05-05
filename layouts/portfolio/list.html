@@ -1,0 +1,24 @@
+{{ define "title" }}
+  {{ title (i18n (lower .Title)) | default .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  {{ partial "portfolio-styles.html" . }}
+  <section class="container list">
+    <header>
+      <h1 class="title">
+        <a class="title-link" href="{{ .Permalink | safeURL }}">
+          {{ title (i18n (lower .Title)) | default .Title }}
+        </a>
+      </h1>
+    </header>
+    {{ .Content }}
+    <div class="portfolio-grid">
+      {{- range .Paginator.Pages -}}
+        {{- .Render "li" -}}
+      {{- end -}}
+    </div>
+
+    {{ partial "pagination.html" . }}
+  </section>
+  <link rel="stylesheet" href="{{ "/assets/css/round-button.css" | relURL }}">
+{{ end }}

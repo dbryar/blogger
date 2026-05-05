@@ -1,0 +1,553 @@
+/* Resume Custom Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f5f5;
+}
+
+/* Font size classes for consistent sizing across themes */
+.text-xs {
+  font-size: 12px;
+}
+.text-sm {
+  font-size: 14px;
+}
+.text-base {
+  font-size: 16px;
+}
+.text-lg {
+  font-size: 18px;
+}
+.text-xl {
+  font-size: 20px;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  min-height: 100vh;
+  background: white;
+}
+
+.sidebar {
+  flex: 0 0 320px;
+  background: #2c3e50;
+  color: white;
+  padding: 2rem;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  margin: 0 auto 1.5rem;
+  display: block;
+}
+
+.profile-name {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.profile-label {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2rem;
+}
+
+.sidebar-section {
+  margin-bottom: 2rem;
+}
+
+.sidebar-section h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-info p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.contact-info a {
+  color: white;
+  text-decoration: none;
+}
+
+.social-link {
+  display: inline-block;
+  margin-right: 1rem;
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.skill-item {
+  margin-bottom: 1rem;
+}
+
+.skill-item h4 {
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-level {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 100%;
+  background: #3498db;
+  transition: width 0.3s ease;
+}
+
+.skill-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.keyword-tag {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: #f0f0f0;
+  color: #333;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin: 0.25rem;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+}
+
+.keyword-tag:hover {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar keyword tags keep original styling */
+.sidebar .keyword-tag {
+  padding: 0.2rem 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  margin: 0;
+  border: none;
+  color: white;
+}
+
+.sidebar .keyword-tag:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  transform: none;
+  box-shadow: none;
+}
+
+.main-wrapper {
+  flex: 1;
+  padding: 3rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section h2 {
+  color: #2c3e50;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #3498db;
+}
+
+.experience-item,
+.project-item,
+.education-item,
+.award-item,
+.volunteer-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.experience-item:last-child,
+.project-item:last-child,
+.education-item:last-child,
+.award-item:last-child,
+.volunteer-item:last-child {
+  border-bottom: none;
+}
+
+.item-header {
+  margin-bottom: 1rem;
+}
+
+.item-title {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 0.3rem;
+}
+
+.item-title a {
+  color: #2c3e50;
+  text-decoration: none;
+}
+
+.item-title a:hover {
+  color: #3498db;
+  text-decoration: underline;
+}
+
+.item-company {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.item-company a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.item-dates,
+.dates {
+  color: #666;
+  font-size: 0.95rem !important;
+  margin-top: 0.3rem;
+}
+
+.item-description {
+  margin: 1rem 0 1.5rem 0;
+  color: #555;
+}
+
+.item-description p {
+  margin-bottom: 1rem;
+}
+
+/* Fix paragraph spacing in summary */
+.section .item-description p,
+.summary p {
+  margin-bottom: 1rem !important;
+  line-height: 1.6;
+}
+
+.section .item-description p:last-child,
+.summary p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.highlights {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.highlights li {
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.project-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.project-keywords .keyword-tag {
+  padding: 0.3rem 0.6rem;
+  background: #ecf0f1;
+  color: #2c3e50;
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+@media print {
+  body {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .wrapper {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    background: white;
+    color: black;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 120px 1fr 200px;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1rem;
+  }
+
+  .profile-image {
+    width: 100px;
+    height: 100px;
+    grid-row: span 2;
+  }
+
+  .profile-info {
+    grid-column: 2;
+  }
+
+  .profile-name {
+    font-size: 1.4rem;
+    text-align: left;
+    margin-bottom: 0.25rem;
+  }
+
+  .profile-label {
+    text-align: left;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-print {
+    grid-column: 3;
+    font-size: 0.85rem;
+  }
+
+  .contact-print h3 {
+    display: none;
+  }
+
+  .sidebar-section {
+    display: none;
+  }
+
+  .sidebar-section.contact-info {
+    display: block;
+    grid-column: 3;
+  }
+
+  .sidebar-section.skills-print {
+    display: none !important;
+  }
+
+  .skills-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .skills-table .skill-row {
+    display: table-row;
+  }
+
+  .skills-table .skill-name {
+    display: table-cell;
+    padding: 0.25rem 1rem 0.25rem 0;
+    vertical-align: top;
+    font-weight: bold;
+    width: 37%;
+  }
+
+  .skills-table .skill-keywords {
+    display: table-cell;
+    padding: 0.25rem 0;
+    vertical-align: top;
+  }
+
+  .skills-table .keyword-tag {
+    background: #f0f0f0;
+    padding: 0.1rem 0.3rem;
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+    border-radius: 2px;
+  }
+
+  .social-print {
+    display: block !important;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .social-item {
+    margin-bottom: 0.2rem;
+  }
+
+  .skills-main-print {
+    display: block !important;
+  }
+
+  .social-online {
+    display: none;
+  }
+
+  .main-wrapper {
+    padding: 0.75rem;
+    font-size: 13px;
+  }
+
+  /* Improved page break strategy for clean printing */
+  .section h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+    /* Only break before if there's insufficient space for content */
+  }
+
+  /* Don't page break the first few sections - let them flow naturally */
+  .main-wrapper .section:first-child h2,
+  .main-wrapper .section:nth-child(2) h2,
+  .main-wrapper .section:nth-child(3) h2 {
+    page-break-before: auto;
+  }
+
+  /* Only force page breaks for later sections if needed */
+  .main-wrapper .section:nth-child(n + 4) h2 {
+    page-break-before: auto;
+  }
+
+  /* Keep first items with their H2 headings */
+  .section .experience-item:first-child,
+  .section .project-item:first-child,
+  .section .education-item:first-child,
+  .section .award-item:first-child,
+  .section .volunteer-item:first-child {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  /* Smart H3 page break logic - avoid orphaning */
+  .item-title {
+    page-break-after: avoid;
+    break-after: avoid;
+    /* Don't break H3s away from their content */
+  }
+
+  /* If an H3 would break, try to bring the H2 with it */
+  .section h2 + * .item-title {
+    page-break-before: avoid;
+    break-before: avoid;
+  }
+
+  /* Semantic HTML5 print improvements */
+  section {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  article {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  header.item-header {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Prevent breaking within items */
+  .experience-item,
+  .project-item,
+  .education-item,
+  .award-item,
+  .volunteer-item {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Keep item headers together */
+  .item-header {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .item-title {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Avoid orphaning highlights */
+  .highlights {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Compact spacing for print */
+  .section {
+    margin-bottom: 1rem;
+  }
+
+  .section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .item-title {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .item-company {
+    font-size: 0.9rem;
+  }
+
+  .item-dates {
+    font-size: 0.8rem;
+  }
+
+  .item-description {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  .experience-item,
+  .project-item,
+  .education-item,
+  .award-item,
+  .volunteer-item {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .highlights {
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  .highlights li {
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    flex: none;
+  }
+
+  .main-wrapper {
+    padding: 2rem;
+  }
+}

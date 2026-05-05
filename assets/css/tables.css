@@ -1,0 +1,129 @@
+/* Table styling overrides */
+
+/* Reset theme's table borders */
+table td,
+table th {
+  border: none !important;
+}
+
+/* Styled table container */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2rem 0;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Table header styling */
+thead th {
+  background-color: #2c3e50 !important;
+  color: #ecf0f1 !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  letter-spacing: 0.1rem;
+  padding: 1.2rem 1.6rem !important;
+  text-align: left;
+  border-bottom: 2px solid #34495e;
+}
+
+/* Table body cell styling */
+tbody td {
+  padding: 1.2rem 1.6rem !important;
+  font-size: 1.6rem;
+  border-bottom: 1px solid #e8e8e8;
+  vertical-align: top;
+}
+
+/* Alternating row colours */
+tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Hover effect for rows */
+tbody tr:hover {
+  background-color: #e3f2fd !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Remove border from last row */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Dark theme support - Hugo-coder theme specific */
+body.colorscheme-dark thead th {
+  background-color: #1a252f !important;
+  color: #e8e8e8 !important;
+  border-bottom: 2px solid #2c3e50;
+}
+
+body.colorscheme-dark tbody tr:nth-child(even) {
+  background-color: #2a2a2a;
+}
+
+body.colorscheme-dark tbody tr:nth-child(odd) {
+  background-color: #1e1e1e;
+}
+
+body.colorscheme-dark tbody tr:hover {
+  background-color: #3a3a3a !important;
+}
+
+body.colorscheme-dark tbody td {
+  color: #e8e8e8;
+  border-bottom: 1px solid #404040;
+}
+
+/* Auto theme support - inherits from user's system preference */
+body.colorscheme-auto {
+  /* Light mode styles are default, dark mode uses media query */
+}
+
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto thead th {
+    background-color: #1a252f !important;
+    color: #e8e8e8 !important;
+    border-bottom: 2px solid #2c3e50;
+  }
+
+  body.colorscheme-auto tbody tr:nth-child(even) {
+    background-color: #2a2a2a;
+  }
+
+  body.colorscheme-auto tbody tr:nth-child(odd) {
+    background-color: #1e1e1e;
+  }
+
+  body.colorscheme-auto tbody tr:hover {
+    background-color: #3a3a3a !important;
+  }
+
+  body.colorscheme-auto tbody td {
+    color: #e8e8e8;
+    border-bottom: 1px solid #404040;
+  }
+}
+
+/* Responsive table */
+@media only screen and (max-width: 768px) {
+  table {
+    font-size: 1.4rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 1rem 1.2rem !important;
+    font-size: 1.4rem;
+  }
+
+  thead th {
+    font-size: 1.2rem;
+  }
+}

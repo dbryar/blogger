@@ -1,0 +1,18 @@
+{{ $resume := .resume }}
+{{ if $resume.awards }}
+<section class="section">
+  <h2>Awards & Recognition</h2>
+  {{ range $resume.awards }}
+  <article class="award-item">
+    <header class="item-header">
+      <h3 class="item-title">{{ .title }}</h3>
+      <div class="item-company">{{ .awarder }}{{ if .date }} • {{ .date }}{{ end }}</div>
+    </header>
+
+    {{ if .summary }}
+    <div class="item-description">{{ .summary }}</div>
+    {{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}

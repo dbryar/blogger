@@ -1,0 +1,339 @@
+{{ define "main" }}
+<section class="container list">
+  <header>
+    <h1 class="title">
+      <a class="title-link" href="{{ .Permalink | safeURL }}">{{ .Title }}</a>
+    </h1>
+  </header>
+
+  <style>
+    /* Improve profile section layout */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      padding: 2rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    /* Dark theme support */
+    [data-theme="dark"] .profile-section {
+      background: #2d3748;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #666;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .profile-image {
+      border-color: #a0aec0;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info .name {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0 0 0.5rem 0;
+      color: inherit;
+    }
+
+    .profile-info .label {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      margin: 0;
+    }
+
+    .social-online a {
+      margin-right: 2rem;
+    }
+
+    /* Fix paragraph spacing in summary */
+    .summary-content p {
+      margin-bottom: 1rem !important;
+      line-height: 1.6;
+    }
+
+    .summary-content p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    /* Style skill keywords as tags with improved styling */
+    .skill-keywords .keyword-tag {
+      display: inline-block;
+      padding: 0.15rem 0.6em;
+      background: #eee;
+      color: #333;
+      border-radius: 4px;
+      font-size: 0.9em;
+      margin: 0.2rem;
+      border: 1px solid #ddd;
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="dark"] .skill-keywords .keyword-tag {
+      background: #4a5568;
+      color: #e2e8f0;
+      border-color: #718096;
+    }
+
+    .skill-keywords .keyword-tag:hover {
+      background: #666;
+      color: #f8f8f8;
+      border-color: #666;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    [data-theme="dark"] .skill-keywords .keyword-tag:hover {
+      background: #a0aec0;
+      color: #1a202c;
+      border-color: #a0aec0;
+    }
+
+    /* Fix dates font size */
+    .dates {
+      font-size: 0.95rem !important;
+      opacity: 0.7;
+    }
+
+    /* Ensure small text is readable */
+    .text-sm {
+      font-size: 0.9rem !important;
+    }
+
+    .text-xs {
+      font-size: 0.85rem !important;
+    }
+  </style>
+
+  {{ $dataFile := .Params.dataFile }} {{ if $dataFile }} {{ $resume := index .Site.Data $dataFile }}
+  <div class="resume-content">
+    {{ partial "resume-profile.html" (dict "resume" $resume "Site" .Site) }} {{ partial "resume-contact.html" (dict "resume" $resume "Site" .Site) }} {{ partial
+    "resume-summary.html" (dict "resume" $resume) }} {{ partial "resume-skills.html" (dict "resume" $resume) }} {{ partial "resume-experience.html" (dict "resume" $resume) }} {{
+    partial "resume-projects.html" (dict "resume" $resume) }} {{ partial "resume-education.html" (dict "resume" $resume) }} {{ partial "resume-awards.html" (dict "resume" $resume)
+    }} {{ partial "resume-volunteer.html" (dict "resume" $resume) }} {{ partial "resume-languages.html" (dict "resume" $resume) }} {{ partial "resume-references.html" (dict
+    "resume" $resume) }}
+
+    <div style="margin-top: 3rem; padding: 1.5rem; background: var(--bg-secondary); border-radius: 6px; text-align: center; border-left: 4px solid var(--accent)">
+      <p style="margin: 0 0 1rem 0; font-size: 1.1rem; color: var(--fg)"><strong>Interested in working together?</strong></p>
+      <p style="margin: 0; color: var(--fg-secondary); line-height: 1.5">
+        I'm always open to discussing new opportunities, challenging projects, and innovative collaborations. Let's <a href="/contact/">connect</a> and explore how we can create
+        something exceptional together.
+      </p>
+      <div style="margin-top: 1rem">
+        <a
+          href="/posts/"
+          style="
+            display: inline-block;
+            margin: 0.5rem 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: var(--bg);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+          "
+          >View My Posts</a
+        >
+        {{ with $resume.basics }} {{ if .profiles }} {{ range .profiles }} {{ if eq .network "LinkedIn" }}
+        <a
+          href="{{ .url }}"
+          target="_blank"
+          rel="noopener"
+          style="
+            display: inline-block;
+            margin: 0.5rem 0.5rem;
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: var(--accent);
+            text-decoration: none;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 0.9rem;
+          "
+          >Connect on LinkedIn</a
+        >
+        {{ end }} {{ end }} {{ end }} {{ end }}
+      </div>
+    </div>
+  </div>
+  {{ else }}
+  <div id="auth-content">
+    <p>Checking for valid data...</p>
+  </div>
+  <div id="protected-content" style="display: none"></div>
+  {{ end }}
+</section>
+
+<script>
+  // Content hydration script for secure Firebase Storage access
+  ;(function () {
+    "use strict"
+
+    // Check if we're on a specific resume path that needs hydration
+    function shouldHydrate() {
+      const currentPath = window.location.pathname
+      const pathSegments = currentPath.split("/").filter((v) => v)
+
+      // Only hydrate if we're in the resume section with a specific target
+      return pathSegments[0] === "resume"
+    }
+
+    function extractPathInfo() {
+      const pathSegments = window.location.pathname.split("/").filter((v) => v)
+      const target = pathSegments.length >= 2 ? pathSegments.pop() : "public"
+      const folder = pathSegments.pop()
+      return { folder, target }
+    }
+
+    async function fetchProtectedContent(folder, target) {
+      console.log("Fetching protected content for:", { folder, target })
+      try {
+        // Check if Firebase is available
+        if (!firebase || !firebase.storage) {
+          throw new Error("Firebase Storage not available")
+        }
+
+        // Get the current user
+        const currentUser = firebase.auth().currentUser
+        if (!currentUser) {
+          throw new Error("User not authenticated")
+        }
+
+        // Get Firebase Storage reference
+        const storage = firebase.storage()
+        const fileRef = storage.ref(`${folder}/${target}.html`)
+
+        // Fetch the content using the Firebase storage SDK
+        const response = await fileRef.getDownloadURL().then(fetch)
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error("Content not found")
+          }
+          throw new Error(`Failed to fetch content: ${response.status}`)
+        }
+
+        return await response.text()
+      } catch (error) {
+        console.error("Error fetching protected content:", error)
+        throw error
+      }
+    }
+
+    function replacePageContent(htmlContent) {
+      try {
+        // Create a temporary document to parse the HTML
+        const htmlParser = new DOMParser()
+        const parsedDoc = htmlParser.parseFromString(htmlContent, "text/html")
+
+        // Replace the entire body content
+        document.body.innerHTML = parsedDoc.body.innerHTML
+
+        // Update the head if needed (title, meta tags, etc.)
+        const pageTitle = parsedDoc.querySelector("title")
+        if (pageTitle) {
+          document.title = pageTitle.textContent
+        }
+
+        // Remove existing stylesheets to avoid conflicts
+        const existingLinks = document.querySelectorAll('link[rel="stylesheet"]')
+        existingLinks.forEach((linkEl) => {
+          linkEl.remove()
+        })
+
+        // Add stylesheets from the new content
+        const stylesheetLinks = parsedDoc.querySelectorAll('link[rel="stylesheet"]')
+        stylesheetLinks.forEach((linkEl) => {
+          document.head.appendChild(linkEl.cloneNode(true))
+        })
+      } catch (error) {
+        console.error("Error replacing page content:", error)
+        throw error
+      }
+    }
+
+    function showError(message) {
+      const errorContainer = document.createElement("div")
+      errorContainer.style.cssText = `
+      padding: 2rem;
+      text-align: center;
+      background: #fee;
+      border: 1px solid #fcc;
+      border-radius: 8px;
+      margin: 2rem 0;
+      color: #c33;
+      opacity: 0.95;
+    `
+      errorContainer.innerHTML = `
+      <h3>Content Unavailable</h3>
+      <p>${message}</p>
+      <p><a href="/resume/">Return to Resume Index</a></p>
+    `
+
+      const pageContainer = document.querySelector(".container")
+      if (pageContainer) {
+        pageContainer.appendChild(errorContainer)
+      }
+    }
+
+    async function hydrateContent() {
+      if (!shouldHydrate()) {
+        return
+      }
+
+      try {
+        // Wait for Firebase Auth to initialise
+        await new Promise((resolve) => {
+          firebase.auth().onAuthStateChanged((authUser) => {
+            resolve(authUser)
+          })
+        })
+
+        const currentUser = firebase.auth().currentUser
+
+        if (!currentUser) {
+          // Show login modal if it exists
+          if (typeof showLoginModal === "function") {
+            showLoginModal()
+          } else {
+            showError("Please log in to view this content.")
+          }
+          return
+        }
+
+        // User is authenticated, fetch the content
+        const pathInfo = extractPathInfo()
+
+        if (!pathInfo.folder || !pathInfo.target) {
+          showError("Invalid content path.")
+          return
+        }
+
+        const protectedContent = await fetchProtectedContent(pathInfo.folder, pathInfo.target)
+        replacePageContent(protectedContent)
+      } catch (error) {
+        console.error("Content hydration failed:", error)
+        showError("Failed to load protected content. Please try again.")
+      }
+    }
+
+    // Run hydration when DOM is ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", hydrateContent)
+    } else {
+      hydrateContent()
+    }
+  })()
+</script>
+
+<link rel="stylesheet" href="{{ "/assets/css/round-button.css" | relURL }}"> {{ end }}

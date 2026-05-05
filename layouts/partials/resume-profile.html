@@ -1,0 +1,22 @@
+{{ $resume := .resume }}
+{{ $Site := .Site }}
+{{ with $resume.basics }}
+{{ if .image }}
+<img src="{{ .image }}" alt="{{ .name }}" class="profile-image">
+{{ else if $Site.Params.avatarURL }}
+<img src="{{ $Site.Params.avatarURL }}" alt="{{ .name }}" class="profile-image">
+{{ end }}
+
+<div class="profile-info">
+  <h1 class="profile-name">{{ .name }}</h1>
+  <div class="profile-label">{{ .label }}</div>
+
+  {{ if .profiles }}
+  <div class="social-print" style="display: none;">
+    {{ range .profiles }}
+    <div class="social-item">{{ .network }}: {{ .url }}</div>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

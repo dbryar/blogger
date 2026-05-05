@@ -1,0 +1,105 @@
+{{ if eq .Kind "section" }}
+{{/* Use theme baseof for section pages (like /resume) to get navigation */}}
+<!DOCTYPE html>
+{{ partial "lang.html" . }}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <meta name="author" content="{{ .Site.Params.author }}">
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  <meta name="keywords" content="{{ .Site.Params.keywords }}">
+
+  {{ block "title" . }}
+    <title>{{ .Title }} · {{ .Site.Title }}</title>
+  {{ end }}
+
+  {{ if hugo.IsServer }}
+    {{ $cssOpts := (dict "targetPath" "css/coder.css" "enableSourceMap" true ) }}
+    {{ $styles := resources.Get "scss/coder.scss" | resources.ExecuteAsTemplate "style.coder.css" . | toCSS $cssOpts }}
+    <link rel="stylesheet" href="{{ $styles.RelPermalink }}" media="screen">
+  {{ else }}
+    {{ $cssOpts := (dict "targetPath" "css/coder.css" ) }}
+    {{ $styles := resources.Get "scss/coder.scss" | resources.ExecuteAsTemplate "style.coder.css" . | toCSS $cssOpts | resources.Minify | resources.Fingerprint }}
+    <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous" media="screen" />
+  {{ end }}
+
+  {{ if or (eq .Site.Params.colorScheme "auto") (eq .Site.Params.colorScheme "dark") }}
+    {{ if hugo.IsServer }}
+      {{ $cssOpts := (dict "targetPath" "css/coder-dark.css" "enableSourceMap" true ) }}
+      {{ $styles := resources.Get "scss/coder-dark.scss" | resources.ExecuteAsTemplate "style.coder-dark.css" . | toCSS $cssOpts }}
+      <link rel="stylesheet" href="{{ $styles.RelPermalink }}" media="screen">
+    {{ else }}
+      {{ $cssOpts := (dict "targetPath" "css/coder-dark.css" ) }}
+      {{ $styles := resources.Get "scss/coder-dark.scss" | resources.ExecuteAsTemplate "style.coder-dark.css" . | toCSS $cssOpts | resources.Minify | resources.Fingerprint }}
+      <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous" media="screen" />
+    {{ end }}
+  {{ end }}
+
+  <!-- Authentication and route protection styles -->
+  <link rel="stylesheet" href="{{ "/assets/css/login.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "/assets/css/route-protection.css" | relURL }}">
+</head>
+
+<body class="preload-transitions{{ if .Site.Params.colorScheme }} colorscheme-{{ .Site.Params.colorScheme }}{{ end }}">
+  <div class="float-container">
+    <a id="dark-mode-toggle" class="colorscheme-toggle">
+      <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <main class="wrapper">
+    {{ partial "header.html" . }}
+
+    <div class="content">
+      {{ block "main" . }}{{ end }}
+    </div>
+
+    {{ partial "footer.html" . }}
+  </main>
+
+  {{ if hugo.IsServer }}
+  {{ $script := resources.Get "js/coder.js" }}
+  <script src="{{ $script.RelPermalink }}"></script>
+  {{ else }}
+  {{ $script := resources.Get "js/coder.js" | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+  {{ end }}
+
+  <!-- Firebase and authentication scripts -->
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-storage-compat.js"></script>
+  <script src="{{ "/assets/js/firebase.js" | relURL }}"></script>
+  <script src="{{ "/assets/js/login.js" | relURL }}"></script>
+  <script src="{{ "/assets/js/route-protection.js" | relURL }}"></script>
+</body>
+</html>
+{{ else }}
+{{/* Use custom layout for individual resume pages */}}
+<!DOCTYPE html>
+{{ partial "lang.html" . }}
+<head>
+  {{ partial "head.html" . }}
+  <!-- Authentication and route protection styles -->
+  <link rel="stylesheet" href="{{ "/assets/css/login.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "/assets/css/route-protection.css" | relURL }}">
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+  {{ partial "footer.html" . }}
+  {{ partial "scripts.html" . }}
+
+  <!-- Firebase and authentication scripts -->
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-storage-compat.js"></script>
+  <script src="{{ "/assets/js/firebase.js" | relURL }}"></script>
+  <script src="{{ "/assets/js/login.js" | relURL }}"></script>
+  <script src="{{ "/assets/js/route-protection.js" | relURL }}"></script>
+</body>
+</html>
+{{ end }}

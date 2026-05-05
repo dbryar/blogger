@@ -1,0 +1,72 @@
+{{ define "title" }}
+  {{ .Title }} · {{ .Site.Title }}
+{{ end }}
+{{ define "content" }}
+  {{ partial "portfolio-styles.html" . }}
+  <section class="container portfolio-single">
+    <article>
+      <header class="portfolio-header">
+        <h1 class="title">{{ .Title }}</h1>
+        <div class="portfolio-meta text-base">
+          {{ if .Params.technology }}
+            <div class="portfolio-tech">
+              <i class="fa fa-cogs" aria-hidden="true"></i>
+              {{ .Params.technology }}
+            </div>
+          {{ end }}
+          {{ if .Date }}
+            <div class="portfolio-date">
+              <i class="fa fa-calendar" aria-hidden="true"></i>
+              <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date | time.Format (.Site.Params.dateFormat | default "January 2006" ) }}
+              </time>
+            </div>
+          {{ end }}
+        </div>
+        <div class="portfolio-links">
+          {{ if .Params.github }}
+            <a href="{{ .Params.github }}" target="_blank" class="portfolio-button">
+              <i class="fa fa-github"></i> View Source
+            </a>
+          {{ end }}
+          {{ if .Params.demo }}
+            <a href="{{ .Params.demo }}" target="_blank" class="portfolio-button">
+              <i class="fa fa-external-link"></i> Website
+            </a>
+          {{ end }}
+        </div>
+      </header>
+
+      {{ if .Params.image }}
+        <div class="portfolio-featured-image">
+          <img src="{{ .Params.image | relURL }}" alt="{{ .Title }}" />
+        </div>
+      {{ end }}
+
+      <div class="portfolio-content">
+        {{ .Content }}
+      </div>
+
+      <footer class="portfolio-footer">
+        <div class="portfolio-navigation">
+          {{ with .PrevInSection }}
+            <a href="{{ .Permalink }}" class="portfolio-nav prev">
+              <i class="fa fa-arrow-left"></i> Previous Project
+            </a>
+          {{ end }}
+          {{ with .NextInSection }}
+            <a href="{{ .Permalink }}" class="portfolio-nav next">
+              Next Project <i class="fa fa-arrow-right"></i>
+            </a>
+          {{ end }}
+        </div>
+        <div class="portfolio-back">
+          <a href="{{ .Section | relURL }}" class="portfolio-button">
+            <i class="fa fa-arrow-up"></i> Back to Portfolio
+          </a>
+        </div>
+      </footer>
+    </article>
+  </section>
+  <link rel="stylesheet" href="{{ "/assets/css/round-button.css" | relURL }}">
+{{ end }}

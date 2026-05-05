@@ -1,0 +1,7 @@
+{{ $resume := .resume }}
+{{ if $resume.basics.summary }}
+<section class="section">
+  <h2>Professional Summary</h2>
+  <div class="item-description">{{ $resume.basics.summary | markdownify }}</div>
+</section>
+{{ end }}

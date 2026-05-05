@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://daniel.bryar.com.au"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]

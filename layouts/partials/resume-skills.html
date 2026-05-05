@@ -1,0 +1,43 @@
+{{ $resume := .resume }}
+{{ if $resume.skills }}
+<div class="sidebar-section">
+  <h3>Skills</h3>
+  {{ range $resume.skills }}
+  <div class="skill-item">
+    <h4>{{ .name }}</h4>
+    {{ if .level }}
+    {{ $level := float .level }}
+    {{ $percentage := mul (div $level 10.0) 100 }}
+    <div class="skill-level">
+      <div class="skill-bar" style="width: {{ $percentage }}%"></div>
+    </div>
+    {{ end }}
+    {{ if .keywords }}
+    <div class="skill-keywords">
+      {{ range .keywords }}
+      <span class="keyword-tag">{{ . }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+
+<div class="sidebar-section skills-print" style="display: none;">
+  <h3>Skills</h3>
+  <div class="skills-table">
+    {{ range $resume.skills }}
+    <div class="skill-row">
+      <div class="skill-name">{{ .name }}</div>
+      <div class="skill-keywords">
+        {{ if .keywords }}
+          {{ range .keywords }}
+          <span class="keyword-tag">{{ . }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
