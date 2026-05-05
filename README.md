@@ -80,6 +80,8 @@ Draft content with `draft: true` stays out of production builds but can be previ
 
 ## Firebase Hosting
 
+This boilerplate ships with Firebase configuration placeholders, so GitHub auto-deploy is disabled by default. The workflow at `.github/workflows/firebase-hosting-merge.yml` only supports manual runs until you finish the Firebase setup.
+
 Create a Firebase project, then replace the placeholders in `.firebaserc`, `firebase-config.template.js`, `static/assets/js/firebase.js`, `.github/workflows/firebase-hosting-merge.yml`, and `storage.cors.json`.
 
 For the first deploy:
@@ -89,7 +91,32 @@ firebase login
 firebase deploy --only hosting
 ```
 
-After that, pushes to `main` can deploy automatically through GitHub Actions once the service-account secret is configured.
+### Re-enable GitHub auto deploy
+
+After Firebase is configured and a manual deploy succeeds, re-enable automatic deploys from `main` like this:
+
+1. Create a Firebase service account with Hosting and Storage access for your project.
+2. Add the service account JSON to the GitHub repository secret `FIREBASE_SERVICE_ACCOUNT_YOUR_PROJECT_ID`.
+3. Update `.github/workflows/firebase-hosting-merge.yml` and replace `your-firebase-project-id` with your real Firebase project ID.
+4. Update the same workflow so `firebaseServiceAccount` points at the secret name you created.
+5. Change the workflow trigger from:
+
+```yml
+on:
+  workflow_dispatch:
+```
+
+to:
+
+```yml
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+```
+
+With those changes in place, pushes to `main` will deploy automatically through GitHub Actions.
 
 ## Claude Code Integration
 

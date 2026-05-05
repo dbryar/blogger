@@ -178,49 +178,111 @@ Customise the base resume for a specific job posting by analysing the job requir
    - Highlight matching skills mentioned in the job posting.
    - Reorder or emphasise projects that demonstrate relevant capabilities.
    - Remove or de-emphasise less relevant content to keep focus sharp.
+   - Identify important gaps where the role expects desirable or critical experience that is missing, weak, or only implied in the base resume.
+   - Pause before finalising if those gaps could plausibly be filled truthfully by the user.
+   - Ask the user concise follow-up questions covering the missing evidence before you continue, especially for critical requirements, domain experience, platform keywords, delivery scale, governance, certifications, or leadership examples.
+   - Do not invent experience and do not fill gaps with assumptions.
    - Maintain JSON Resume schema compliance.
    - Keep all content truthful but strategically focused.
    - Set the contact email to `TRACKING_EMAIL_PLACEHOLDER`.
 
 5. **Generate Markdown Resume**
    - Read the finalised `data/HASH_PLACEHOLDER.json`.
-   - Convert it to a clean, human-readable markdown document.
+   - Convert it to a clean, human-readable markdown document using a strict ATS-oriented text template projected from the JSON.
    - Write the output to `content/resume/HASH_PLACEHOLDER/resume.txt`.
-   - Structure the markdown as follows and omit any empty section:
+   - Keep the output as plain text containing raw markdown; do not emit JSON because application forms do not accept it.
+   - Frontmatter is allowed if it helps preserve metadata, but keep it simple and non-JSON.
+   - Preserve section order and factual detail from the JSON so an unknown recruitment-side AST can still recover the resume accurately.
+   - Treat the JSON as the canonical source and project it into a deterministic text structure; do not improvise new layout patterns when the same field type appears multiple times.
+   - Prefer explicit labels over compressed prose when carrying metadata such as employer, title, location, dates, links, issuers, and focus areas.
+   - Preserve all meaningful sections from the JSON, including summary, work experience, skills, projects, education, certifications, awards, volunteer work, languages, and references when present.
+   - Preserve role summaries, project context, date ranges, locations, links, keywords, and achievement bullets.
+   - Unpack compound metadata into separate labelled lines instead of pipe-delimited bundles wherever possible.
+   - Use stable headings and consistent field labels so both humans and machine parsers can extract the document reliably.
+   - Use the same date style everywhere inside `resume.txt`.
+   - Prefer `Start Date:` and `End Date:` over combined `Dates:` lines for roles, projects, education, and volunteer items.
+   - Keep one fact per bullet where practical and keep bullets attached to the correct role, project, or qualification.
+   - Avoid decorative formatting, dense inline metadata, and clever section naming.
+   - Use the following structure as a strict baseline and only extend it when the JSON contains additional non-empty fields that need their own labelled line:
      ```
+     ---
+     source: data/HASH_PLACEHOLDER.json
+     generated_for: JOB_URL_PLACEHOLDER
+     ---
+
      # Full Name
 
-     Email | Phone | Location | LinkedIn | GitHub
+     Email: person@example.com
+     Phone: +61 ...
+     Location: City, State, AU
+     LinkedIn: https://...
+     GitHub: https://...
 
-     ## Summary
+     ## Professional Summary
 
      <summary text>
 
-     ## Experience
+     ## Core Skills
 
-     ### Job Title - Company Name (Start - End)
-
-     - highlight one
-     - highlight two
+     Skills: keyword, keyword, keyword
 
      ## Skills
 
-     **Category:** skill, skill, skill
+     Category: skill, skill, skill
+
+     ## Professional Experience
+
+     ### Job Title
+     Company: Company Name
+     Industry: Industry Name
+     Location: Location
+     Start Date: MM/YYYY
+     End Date: MM/YYYY or Present
+     Employment Type: Full-time, Contract, Part-time, or equivalent
+     Link: <url if present>
+
+     Summary:
+     <role summary if present>
+
+     Key Achievements:
+     - achievement one
+     - achievement two
 
      ## Projects
 
      ### Project Name
 
-     <description> | <url if present>
+     Organisation: Employer, client, or product context
+     Role: Role or responsibility context
+     Start Date: MM/YYYY
+     End Date: MM/YYYY or Present
+     Link: <url if present>
+     Keywords: keyword, keyword, keyword
+
+     Summary:
+     <project summary if present>
+
+     Key Achievements:
+     - achievement one
+     - achievement two
 
      ## Education
 
-     ### Degree - Institution (Year)
+     ### Degree
+     Institution: Institution
+     Start Date: MM/YYYY
+     End Date: MM/YYYY or MM/YYYY
+     Focus: <focus area if present>
+     Link: <url if present>
 
      ## Certifications
 
-     - Certification Name (Issuer, Year)
+     - Certification: Name
+       Issuer: Issuer
+       Date: MM/YYYY or Year
      ```
+   - If a section contains multiple facts that ATS parsers may need separately, render them on separate lines instead of packing them into one sentence.
+   - Keep critical job-alignment keywords in the relevant role or project evidence, not only in the skills section.
    - Keep the tone professional.
    - The `.txt` extension is intentional so an LLM can read it directly instead of parsing a PDF.
 
@@ -228,6 +290,11 @@ Customise the base resume for a specific job posting by analysing the job requir
    - Ensure the customised resume directly addresses the job requirements.
    - Verify JSON syntax is valid.
    - Confirm all content remains accurate and professional.
+   - Confirm that important metadata from the JSON was not dropped or flattened unnecessarily in `resume.txt`.
+   - Confirm headings, bullets, dates, employers, locations, links, and project context remain easy to extract.
+   - Confirm contact details are on separate labelled lines rather than a single compressed line.
+   - Confirm roles, projects, education, and volunteer entries use separate `Start Date:` and `End Date:` lines.
+   - Confirm skill keywords remain readable by older ATS parsers and not only by modern LLMs.
    - Confirm `content/resume/HASH_PLACEHOLDER/resume.txt` exists and is well-formed markdown.
    - Test the resume displays correctly at: http://localhost:1313/resume/HASH_PLACEHOLDER/.
 
@@ -236,7 +303,8 @@ Customise the base resume for a specific job posting by analysing the job requir
 - Key skills and experience from the job posting are prominently featured.
 - JSON structure remains valid and complete.
 - All content is truthful and professional.
-- `resume.txt` exists as clean markdown suitable for LLM ingestion.
+- Any critical or desirable gaps that could be improved truthfully have been raised with the user before finalisation.
+- `resume.txt` exists as detailed markdown suitable for ATS text ingestion, LLM ingestion, and downstream AST extraction.
 - Resume renders correctly on the website.
 
 ## Context Requirements
