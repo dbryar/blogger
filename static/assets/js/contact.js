@@ -1,119 +1,82 @@
-// Contact page Firebase authentication and email protection
+// Contact page Firebase authentication and placeholder email protection.
+// Replace PLACEHOLDER_CONTACT_EMAIL with your own address.
 
-let currentContactUser = null;
+const PLACEHOLDER_CONTACT_EMAIL = "you@example.com"
+let currentContactUser = null
 
-// Initialize contact page authentication
 function initContactAuth() {
-  // Listen for auth state changes
-  if (typeof auth !== 'undefined') {
-    auth.onAuthStateChanged(updateContactUI);
+  if (typeof auth !== "undefined") {
+    auth.onAuthStateChanged(updateContactUI)
   } else {
-    console.error('Firebase auth not available');
+    console.error("Firebase auth not available")
   }
 }
 
 function updateContactUI(user) {
-  currentContactUser = user;
-  
-  const authPrompt = document.getElementById('contact-auth-prompt');
-  const protectedContent = document.getElementById('contact-protected-content');
-  
+  currentContactUser = user
+
+  const authPrompt = document.getElementById("contact-auth-prompt")
+  const protectedContent = document.getElementById("contact-protected-content")
+
   if (user) {
-    // User is authenticated - show protected content
-    if (authPrompt) authPrompt.style.display = 'none';
+    if (authPrompt) authPrompt.style.display = "none"
     if (protectedContent) {
-      protectedContent.style.display = 'block';
-      revealProtectedEmail();
+      protectedContent.style.display = "block"
+      revealProtectedEmail()
     }
   } else {
-    // User is not authenticated - show auth prompt
-    if (authPrompt) authPrompt.style.display = 'block';
-    if (protectedContent) protectedContent.style.display = 'none';
+    if (authPrompt) authPrompt.style.display = "block"
+    if (protectedContent) protectedContent.style.display = "none"
   }
 }
 
 function revealProtectedEmail() {
-  const emailDisplay = document.getElementById('protected-email-display');
-  const emailLink = document.getElementById('protected-email-link');
-  
-  if (!emailDisplay || !emailLink) return;
-  
-  // Multi-layer obfuscated email - XOR encrypted
-  const obfuscatedData = [0x69, 0x6f, 0x7f, 0x74, 0x6c, 0x7f, 0x4d, 0x6a, 0x60, 0x6c, 0x64, 0x61, 0x23, 0x6e, 0x62, 0x60];
-  const key = 0x0d;
-  
-  // Display placeholder text only
-  const placeholderText = 'Hover to reveal email';
-  emailDisplay.textContent = placeholderText;
-  
-  // Remove any existing href to avoid DOM inspection
-  emailLink.removeAttribute('href');
-  emailLink.style.cursor = 'pointer';
-  
-  let decodedEmail = null;
-  
-  // Reveal email on mouseover
-  emailLink.onmouseover = function() {
-    if (!decodedEmail) {
-      // Reconstruct email from obfuscated data only when needed
-      decodedEmail = '';
-      for (let i = 0; i < obfuscatedData.length; i++) {
-        decodedEmail += String.fromCharCode(obfuscatedData[i] ^ key);
-      }
-    }
-    emailDisplay.textContent = decodedEmail;
-  };
-  
-  // Hide email on mouseout
-  emailLink.onmouseout = function() {
-    emailDisplay.textContent = placeholderText;
-  };
-  
-  // Create secure click handler for mailto
-  emailLink.onclick = function(e) {
-    e.preventDefault();
-    
-    if (!decodedEmail) {
-      // Reconstruct email if not already done
-      decodedEmail = '';
-      for (let i = 0; i < obfuscatedData.length; i++) {
-        decodedEmail += String.fromCharCode(obfuscatedData[i] ^ key);
-      }
-    }
-    
-    // Create temporary link element
-    const tempLink = document.createElement('a');
-    tempLink.href = 'mailto:' + decodedEmail;
-    tempLink.style.display = 'none';
-    
-    // Add to DOM, trigger, and immediately remove
-    document.body.appendChild(tempLink);
-    tempLink.click();
-    
-    // Clean up after short delay to ensure mailto triggers
+  const emailDisplay = document.getElementById("protected-email-display")
+  const emailLink = document.getElementById("protected-email-link")
+
+  if (!emailDisplay || !emailLink) return
+
+  const placeholderText = "Hover to reveal email"
+  emailDisplay.textContent = placeholderText
+  emailLink.removeAttribute("href")
+  emailLink.style.cursor = "pointer"
+
+  emailLink.onmouseover = function () {
+    emailDisplay.textContent = PLACEHOLDER_CONTACT_EMAIL
+  }
+
+  emailLink.onmouseout = function () {
+    emailDisplay.textContent = placeholderText
+  }
+
+  emailLink.onclick = function (e) {
+    e.preventDefault()
+    const tempLink = document.createElement("a")
+    tempLink.href = `mailto:${PLACEHOLDER_CONTACT_EMAIL}`
+    tempLink.style.display = "none"
+    document.body.appendChild(tempLink)
+    tempLink.click()
+
     setTimeout(() => {
       if (tempLink.parentNode) {
-        document.body.removeChild(tempLink);
+        document.body.removeChild(tempLink)
       }
-    }, 100);
-    
-    console.log('Protected email accessed by authenticated user');
-    return false;
-  };
+    }, 100)
+
+    return false
+  }
 }
 
-// Initialize when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initContactAuth);
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initContactAuth)
 } else {
-  initContactAuth();
+  initContactAuth()
 }
 
-// Handle login modal from inline button
 function handleInlineLogin() {
-  if (typeof showLoginModal === 'function') {
-    showLoginModal();
+  if (typeof showLoginModal === "function") {
+    showLoginModal()
   } else {
-    console.error('Login modal not available');
+    console.error("Login modal not available")
   }
 }

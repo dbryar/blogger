@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://daniel.bryar.com.au"],
+    "origin": ["https://yoursite.example.com"],
     "method": ["GET"],
     "maxAgeSeconds": 3600
   }

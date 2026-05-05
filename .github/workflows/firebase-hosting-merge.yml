@@ -23,116 +23,81 @@ jobs:
         run: hugo --minify
       - name: Prepare Protected Content for Upload
         run: |
-          # Create upload directory for protected content
           mkdir -p upload/resume
 
-          # Move protected resume files to upload directory
           if [ -d "public/resume" ]; then
             cd public/resume
-
-            # Handle subdirectories (e.g., 331sy4/, 2d7axv/) and special directories (linkedin/, public/)
             for dir in */; do
               if [ -d "$dir" ] && [ "$dir" != "/" ]; then
                 dirname=$(basename "$dir")
                 if [ -f "${dir}index.html" ]; then
                   echo "Moving ${dirname}.html to upload directory..."
-
-                  # Move file to upload directory with .html extension
                   cp "${dir}index.html" "../../upload/resume/${dirname}.html"
-
-                  # Create metadata file for TTL configuration
-                  if [ "$dirname" = "linkedin" ] || [ "$dirname" = "public" ]; then
-                    echo "360" > "../../upload/resume/${dirname}.ttl"  # 360 days
+                  if [ "$dirname" = "public" ]; then
+                    echo "360" > "../../upload/resume/${dirname}.ttl"
                   else
-                    echo "30" > "../../upload/resume/${dirname}.ttl"   # 30 days
+                    echo "30" > "../../upload/resume/${dirname}.ttl"
                   fi
-
-                  # Remove the directory from public
                   rm -rf "$dir"
-                  echo "✓ Moved ${dirname}.html and removed from public"
+                  echo "Moved ${dirname}.html and removed from public"
                 fi
               fi
             done
             cd ../..
           fi
 
-          echo "Protected content prepared:"
           ls -la upload/resume/ || echo "No files to upload"
       - name: Deploy Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DANIEL_BRYAR }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YOUR_PROJECT_ID }}
           channelId: live
-          projectId: daniel-bryar
+          projectId: your-firebase-project-id
       - name: Upload Protected Content to Firebase Storage
         env:
-          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DANIEL_BRYAR }}
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YOUR_PROJECT_ID }}
         run: |
-          # Configuration
-          PROJECT_ID="daniel-bryar"
+          PROJECT_ID="your-firebase-project-id"
           STORAGE_BUCKET="gs://${PROJECT_ID}.firebasestorage.app"
 
-          # Authenticate with gcloud using service account directly
           echo "$GOOGLE_APPLICATION_CREDENTIALS_JSON" | gcloud auth activate-service-account --key-file=-
-          gcloud config set project $PROJECT_ID
-          gsutil cors set storage.cors.json $STORAGE_BUCKET
+          gcloud config set project "$PROJECT_ID"
+          gsutil cors set storage.cors.json "$STORAGE_BUCKET"
 
-          # Upload files from upload directory to Firebase Storage
           if [ -d "upload/resume" ]; then
             echo "Uploading protected content to Firebase Storage..."
             cd upload/resume
-
-            # Get list of current files in storage bucket for cleanup
-            echo "Getting current files in storage for cleanup..."
             gsutil ls "${STORAGE_BUCKET}/resume/" > /tmp/current-files.txt 2>/dev/null || echo "No existing files found"
 
-            # Upload each file with appropriate cache control
             for file in *.html; do
               if [ -f "$file" ]; then
                 basename=$(basename "$file" .html)
-                echo "Uploading $file to Firebase Storage..."
-
-                # Upload file
                 gsutil cp "$file" "${STORAGE_BUCKET}/resume/$file"
-
-                # Set cache control based on TTL file
                 if [ -f "${basename}.ttl" ]; then
                   ttl_days=$(cat "${basename}.ttl")
                   ttl_seconds=$((ttl_days * 24 * 60 * 60))
                   gsutil setmeta -h "Cache-Control:public, max-age=${ttl_seconds}" "${STORAGE_BUCKET}/resume/$file"
-                  echo "✓ Set ${ttl_days}-day cache control for $file"
                 else
-                  # Default to 30 days
                   gsutil setmeta -h "Cache-Control:public, max-age=2592000" "${STORAGE_BUCKET}/resume/$file"
-                  echo "✓ Set default 30-day cache control for $file"
                 fi
-
-                echo "✓ Successfully uploaded $file"
               fi
             done
 
             cd ../..
 
-            # Clean up old files that no longer exist in upload directory
             if [ -f "/tmp/current-files.txt" ]; then
-              echo "Cleaning up old files..."
               while IFS= read -r old_file; do
                 if [ -n "$old_file" ]; then
-                  # Extract filename from gs:// URL
                   filename=$(basename "$old_file")
                   if [ ! -f "upload/resume/$filename" ]; then
-                    echo "Removing old file: $filename"
                     gsutil rm "$old_file" || echo "Failed to remove $old_file"
                   fi
                 fi
               done < /tmp/current-files.txt
             fi
-
-            echo "✓ Storage upload and cleanup completed"
           else
             echo "No protected content found to upload"
           fi
 
-          # Clean up temp files
           rm -f /tmp/current-files.txt
