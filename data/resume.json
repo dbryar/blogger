@@ -1,0 +1,161 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Alex Taylor",
+    "label": "Senior Software Engineer",
+    "email": "alex@example.com",
+    "phone": "+61 4XX XXX XXX",
+    "summary": "Software engineer with 8 years across backend, full-stack, and technical lead roles. Specialises in TypeScript, Node.js, AWS serverless, and React. Background spans fintech and SaaS, with a focus on building reliable, scalable systems and mentoring engineering teams.",
+    "location": {
+      "city": "Melbourne",
+      "region": "Victoria",
+      "countryCode": "AU"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "yourusername",
+        "url": "https://linkedin.com/in/yourusername"
+      },
+      {
+        "network": "GitHub",
+        "username": "yourusername",
+        "url": "https://github.com/yourusername"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Stackwise Pty Ltd",
+      "location": "Melbourne, VIC (Hybrid)",
+      "description": "Payments infrastructure startup",
+      "position": "Lead Engineer",
+      "url": "https://stackwise.example.com",
+      "startDate": "2022-03-01",
+      "summary": "Technical lead for a team of six engineers building real-time payment reconciliation infrastructure. Responsible for architecture decisions, code quality, and delivery of the core platform.",
+      "highlights": [
+        "Designed and delivered a serverless reconciliation engine processing 2M+ transactions daily using AWS Lambda, SQS, and DynamoDB",
+        "Led migration from a monolithic Node.js API to modular TypeScript services, reducing deployment risk and increasing release frequency from monthly to weekly",
+        "Introduced AI-assisted development practices across the engineering team, cutting boilerplate authoring time by approximately 40%",
+        "Established test coverage standards and automated enforcement via CI, raising coverage from 42% to 87%",
+        "Mentored three mid-level engineers to senior level; two were promoted within 18 months"
+      ]
+    },
+    {
+      "name": "CloudBridge",
+      "location": "Sydney, NSW (Remote)",
+      "description": "Cloud consultancy",
+      "position": "Senior Software Engineer",
+      "url": "https://cloudbridge.example.com",
+      "startDate": "2019-07-01",
+      "endDate": "2022-02-28",
+      "summary": "Senior engineer embedded in client teams to deliver cloud-native solutions for SaaS and professional services organisations.",
+      "highlights": [
+        "Built a multi-tenant data ingestion pipeline on AWS using Kinesis, Lambda, S3, and Glue for a SaaS analytics platform serving 300+ enterprise clients",
+        "Delivered a React and TypeScript front-end rebuild for a legacy ERP, improving page load times by 60% and reducing support tickets by 35%",
+        "Authored reusable CDK constructs for VPC, RDS, and ECS patterns adopted across six client projects",
+        "Led workshops on TypeScript migration strategy for teams transitioning from JavaScript codebases"
+      ]
+    },
+    {
+      "name": "Launchpad Labs",
+      "location": "Brisbane, QLD",
+      "description": "Early-stage SaaS startup",
+      "position": "Software Engineer",
+      "url": "https://launchpadlabs.example.com",
+      "startDate": "2018-01-15",
+      "endDate": "2019-06-30",
+      "summary": "Full-stack engineer on a small founding team building a project management SaaS product.",
+      "highlights": [
+        "Built core product features across a React front end and Node.js/PostgreSQL back end",
+        "Implemented Stripe billing integration and subscription lifecycle management",
+        "Reduced API response times by 70% through query optimisation and Redis caching"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Melbourne",
+      "area": "Computer Science",
+      "studyType": "Bachelor of Science",
+      "startDate": "2014-02-01",
+      "endDate": "2017-11-30"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": ["TypeScript", "JavaScript", "Python", "SQL", "Bash"]
+    },
+    {
+      "name": "Frontend",
+      "keywords": ["React", "Next.js", "HTML", "CSS", "Tailwind"]
+    },
+    {
+      "name": "Backend",
+      "keywords": ["Node.js", "Express", "REST APIs", "GraphQL", "WebSockets"]
+    },
+    {
+      "name": "Cloud and Infrastructure",
+      "keywords": ["AWS Lambda", "DynamoDB", "SQS", "S3", "CDK", "Terraform", "Docker"]
+    },
+    {
+      "name": "Databases",
+      "keywords": ["PostgreSQL", "DynamoDB", "Redis", "MySQL"]
+    },
+    {
+      "name": "Tooling",
+      "keywords": ["Git", "GitHub Actions", "Jest", "Vitest", "ESLint", "Prettier"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "open-ledger",
+      "description": "Open-source TypeScript library for double-entry bookkeeping with built-in audit trail support.",
+      "highlights": [
+        "Implements full double-entry accounting with journal entries, trial balance, and profit and loss generation",
+        "100% test coverage with property-based tests using fast-check"
+      ],
+      "keywords": ["TypeScript", "accounting", "open-source"],
+      "url": "https://github.com/yourusername/open-ledger",
+      "roles": ["Creator", "Maintainer"]
+    },
+    {
+      "name": "lambda-warmup",
+      "description": "Lightweight AWS Lambda warming utility that reduces cold starts for latency-sensitive functions.",
+      "highlights": [
+        "Configurable warming schedules via EventBridge",
+        "Zero dependencies and single-file deployment"
+      ],
+      "keywords": ["AWS Lambda", "serverless", "TypeScript"],
+      "url": "https://github.com/yourusername/lambda-warmup",
+      "roles": ["Creator"]
+    }
+  ],
+  "volunteer": [
+    {
+      "organisation": "Code Club Australia",
+      "position": "Volunteer Mentor",
+      "startDate": "2020-03-01",
+      "summary": "Weekly sessions teaching programming fundamentals to primary school students using Scratch and Python."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "AWS Certified Solutions Architect - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2021-08-01"
+    },
+    {
+      "name": "AWS Certified Developer - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2020-03-01"
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "fluency": "Native speaker"
+    }
+  ]
+}
