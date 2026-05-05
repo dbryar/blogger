@@ -1,0 +1,72 @@
+baseURL = "https://yoursite.example.com/"
+languageCode = "en"
+title = "Alex Taylor"
+
+theme = "hugo-coder"
+
+[pagination]
+pagerSize = 10
+
+enableGitInfo = false
+enableRobotsTXT = true
+
+[outputs]
+home = ["HTML", "RSS", "ROBOTS"]
+section = ["HTML", "RSS"]
+
+[sitemap]
+changefreq = "weekly"
+priority = 0.5
+filename = "sitemap.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+author = "Alex Taylor"
+description = "Software engineer, technical leader, and practical builder."
+keywords = "developer, portfolio, resume, blog"
+info = ["Senior Software Engineer", "Technical Leader"]
+avatarURL = "/assets/images/avatar.jpg"
+since = 2024
+colorScheme = "dark"
+hideColorSchemeToggle = false
+enableTwemoji = false
+customCSS = ["css/tables.css"]
+customSCSS = []
+customJS = []
+
+[[params.social]]
+name = "GitHub"
+icon = "fa fa-2x fa-github"
+weight = 1
+url = "https://github.com/yourusername"
+
+[[params.social]]
+name = "LinkedIn"
+icon = "fa fa-2x fa-linkedin"
+weight = 2
+url = "https://www.linkedin.com/in/yourusername/"
+
+[menu]
+[[menu.main]]
+name = "About"
+url = "/about/"
+weight = 1
+
+[[menu.main]]
+name = "Posts"
+url = "/posts/"
+weight = 2
+
+[[menu.main]]
+name = "Portfolio"
+url = "/portfolio/"
+weight = 3
+
+[[menu.main]]
+name = "Contact"
+url = "/contact/"
+weight = 10
